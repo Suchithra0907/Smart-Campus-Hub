@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampusHub | Certificate Management</title>
+
+<style>
+:root{
+    --navy:#14213d;
+    --blue:#2563eb;
+    --light:#f3f6fc;
+    --white:#fff;
+    --muted:#64748b;
+    --green:#15803d;
+    --border:#e2e8f0;
+    --orange:#b45309;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--light);
+    color:var(--navy);
+}
+
+header{
+    background:var(--navy);
+    color:white;
+    padding:20px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+header h1{margin:0;font-size:25px}
+header p{margin:6px 0 0;color:#cbd5e1}
+
+main{
+    max-width:1250px;
+    margin:28px auto;
+    padding:0 18px;
+}
+
+button{
+    background:var(--blue);
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:10px 14px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{opacity:.9}
+button.secondary{background:#475569}
+button.danger{background:#b91c1c}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    margin-bottom:20px;
+    box-shadow:0 3px 12px #14213d0b;
+}
+
+.login-card{
+    max-width:480px;
+    margin:45px auto;
+}
+
+h2{margin-top:0}
+
+label{
+    display:block;
+    margin:13px 0 6px;
+    font-weight:bold;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font:inherit;
+    background:white;
+}
+
+textarea{
+    min-height:75px;
+    resize:vertical;
+}
+
+button.full{
+    width:100%;
+    margin-top:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+
+.stat span{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    margin-top:8px;
+}
+
+.muted{color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+
+.notice{
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.notice.error{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.notice.ok{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.request{
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:12px;
+    margin:14px 0;
+    background:white;
+}
+
+.request h3{margin:0 0 8px}
+
+.status{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#e2e8f0;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.status.delayed,.status.rejected{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.status.ready,.status.collected{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.status.processing,.status.awaiting{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.progress{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+
+.progress span{
+    padding:7px 10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:12px;
+}
+
+.progress span.done{
+    background:#dcfce7;
+    border-color:#86efac;
+}
+
+.history{
+    border-left:3px solid #cbd5e1;
+    padding-left:14px;
+    margin:10px 0;
+}
+
+.history p{
+    margin:7px 0;
+    font-size:13px;
+}
+
+.table-wrap{overflow-x:auto}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th,td{
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    padding:11px;
+    vertical-align:top;
+}
+
+th{background:#f8fafc}
+
+.office-tabs{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin:18px 0;
+}
+
+.office-tabs button{
+    background:#e2e8f0;
+    color:#14213d;
+    border:1px solid #cbd5e1;
+    padding:11px 17px;
+}
+
+.office-tabs button.active{
+    background:#14213d;
+    color:white;
+    border-color:#14213d;
+}
+
+.office-action-tab{
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    padding:12px;
+    margin:12px 0;
+    background:#f8fafc;
+}
+
+.office-action-tab summary{
+    cursor:pointer;
+    font-weight:bold;
+    list-style:none;
+}
+
+.office-action-tab summary::-webkit-details-marker{
+    display:none;
+}
+
+.office-action-tab summary:after{
+    content:"＋";
+    float:right;
+}
+
+.office-action-tab[open] summary:after{
+    content:"−";
+}
+
+.actions{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+    margin-top:12px;
+}
+
+.actions button{align-self:end}
+
+.auth-switch{
+    text-align:center;
+    margin-top:18px;
+}
+
+.auth-switch button{
+    background:none;
+    color:var(--blue);
+    padding:4px;
+    text-decoration:underline;
+}
+
+footer{
+    text-align:center;
+    padding:24px;
+    color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>🎓 SmartCampusHub</h1>
+        <p>Certificate Requests & Live Tracking</p>
+    </div>
+
+    <div id="headerActions" class="hidden">
+        <span id="signedInAs"></span>
+        &nbsp;
+
+        <button class="secondary" onclick="refreshDashboard()">
+            ↻ Refresh
+        </button>
+
+        <button class="secondary" onclick="logout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <div id="message"></div>
+
+    <!-- LOGIN SECTION -->
+
+    <section id="loginSection" class="card login-card">
+
+        <div id="loginPanel">
+
+            <h2>Welcome</h2>
+            <p class="muted">Choose your portal and sign in.</p>
+
+            <form id="loginForm">
+
+                <label>Login as</label>
+
+                <select id="role">
+                    <option value="STUDENT">Student</option>
+                    <option value="OFFICE">Office</option>
+                    <option value="ADMIN">Administrator</option>
+                </select>
+
+                <label>Username</label>
+                <input id="username" autocomplete="username" required>
+
+                <label>Password</label>
+                <input id="password" type="password"
+                       autocomplete="current-password" required>
+
+                <button class="full" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                New student?
+                <button type="button" onclick="showRegister()">
+                    Create an account
+                </button>
+            </p>
+
+            <p class="muted">Office demo: officer / Office@123</p>
+            <p class="muted">Admin demo: admin / Admin@123</p>
+
+        </div>
+
+        <!-- STUDENT REGISTRATION -->
+
+        <div id="registerPanel" class="hidden">
+
+            <h2>Student Registration</h2>
+
+            <p class="muted">
+                Create your individual SmartCampusHub account.
+            </p>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+                <input name="studentName" required maxlength="100">
+
+                <label>USN</label>
+                <input name="usn" required maxlength="30"
+                       placeholder="Enter your university seat number">
+
+                <label>Department</label>
+
+                <select name="department" required>
+                    <option value="">Select department</option>
+                    <option>CSE</option>
+                    <option>CSE AIML</option>
+                    <option>AI & DS</option>
+                    <option>ISC</option>
+                    <option>EC</option>
+                    <option>EEE</option>
+                </select>
+
+                <label>Create Username</label>
+                <input name="username" required minlength="4"
+                       autocomplete="username">
+
+                <label>Create Password</label>
+                <input name="password" type="password" required
+                       minlength="8" autocomplete="new-password">
+
+                <button class="full" type="submit">
+                    Register
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already registered?
+                <button type="button" onclick="showLogin()">
+                    Back to Login
+                </button>
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="hidden">
+        <div id="dashboardContent"></div>
+    </section>
+
+</main>
+
+<footer>
+    SmartCampusHub · Certificate Request Management
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const departments = [
+    "CSE",
+    "CSE AIML",
+    "AI & DS",
+    "ISC",
+    "EC",
+    "EEE"
+];
+
+const statuses = [
+    "Submitted",
+    "Under Verification",
+    "Processing",
+    "Awaiting Approval",
+    "Delayed",
+    "Need Documents",
+    "Ready for Collection",
+    "Collected",
+    "Rejected"
+];
+
+const certificateTypes = [
+    "Bonafide Certificate",
+    "Study Certificate",
+    "Course Completion Certificate",
+    "Transfer Certificate (TC)",
+    "Character Certificate",
+    "Fee Certificate",
+    "Fee Structure Certificate",
+    "Fee Paid Certificate",
+    "Scholarship Certificate",
+    "Marks Card / Transcript",
+    "SSLC / 10th Marks Card",
+    "PUC / 12th Marks Card",
+    "Provisional Certificate",
+    "Migration Certificate",
+    "Medium of Instruction Certificate",
+    "Internship Certificate",
+    "Other"
+];
+
+let currentUser = null;
+let refreshTimer = null;
+let selectedDepartment = "CSE";
+
+// HTML escaping
+
+function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+// DISPLAY MESSAGE
+
+function showMessage(t, type = "ok") {
+    $("message").innerHTML =
+        `<div class="notice ${type}">${esc(t)}</div>`;
+}
+
+// SHOW REGISTRATION
+
+function showRegister() {
+    $("loginPanel").classList.add("hidden");
+    $("registerPanel").classList.remove("hidden");
+    $("message").innerHTML = "";
+}
+
+// SHOW LOGIN
+
+function showLogin() {
+    $("registerPanel").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+    $("message").innerHTML = "";
+}
+
+// API FUNCTION
+
+async function api(url, options = {}) {
+
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Request failed.");
+    }
+
+    return data.data;
+}
+
+// STUDENT REGISTRATION
+
+$("registerForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    const body = Object.fromEntries(
+        new FormData(e.currentTarget).entries()
+    );
+
+    try {
+
+        await api("/api/register", {
+            method: "POST",
+            body: JSON.stringify(body)
+        });
+
+        e.currentTarget.reset();
+
+        showLogin();
+
+        $("role").value = "STUDENT";
+        $("username").value = body.username;
+
+        showMessage("Registration successful. Please log in.");
+
+    } catch (err) {
+
+        showMessage(err.message, "error");
+
+    }
+
+});
+
+// LOGIN
+
+$("loginForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    try {
+
+        await api("/api/login", {
+            method: "POST",
+            body: JSON.stringify({
+                role: $("role").value,
+                username: $("username").value.trim(),
+                password: $("password").value
+            })
+        });
+
+        await loadSession();
+
+        showMessage("Login successful.");
+
+    } catch (err) {
+
+        showMessage(err.message, "error");
+
+    }
+
+});
+
+// LOAD SESSION
+
+async function loadSession() {
+
+    try {
+
+        currentUser = await api("/api/me");
+
+        $("loginSection").classList.add("hidden");
+        $("dashboard").classList.remove("hidden");
+        $("headerActions").classList.remove("hidden");
+
+        $("signedInAs").textContent =
+            currentUser.username +
+            " · " +
+            currentUser.role +
+            (currentUser.department
+                ? " · " + currentUser.department
+                : "");
+
+        await renderDashboard();
+
+        startAutoRefresh();
+
+    } catch {
+
+        $("loginSection").classList.remove("hidden");
+        $("dashboard").classList.add("hidden");
+        $("headerActions").classList.add("hidden");
+
+        currentUser = null;
+
+        stopAutoRefresh();
+
+    }
+}
+
+// LOGOUT
+
+async function logout() {
+
+    stopAutoRefresh();
+
+    try {
+        await api("/api/logout", {
+            method: "POST",
+            body: "{}"
+        });
+    } catch {}
+
+    currentUser = null;
+
+    $("dashboard").classList.add("hidden");
+    $("headerActions").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+    $("password").value = "";
+
+    showLogin();
+
+    showMessage("You have logged out.");
+}
+
+// AUTOMATIC CHECK
+
+function startAutoRefresh() {
+
+    stopAutoRefresh();
+
+    refreshTimer = setInterval(async () => {
+
+        if (!currentUser) return;
+
+        try {
+
+            const data = await api(
+                "/api/certificates" +
+                (currentUser.role === "OFFICE"
+                    ? "?department=" +
+                      encodeURIComponent(selectedDepartment)
+                    : "")
+            );
+
+            if ($("lastChecked")) {
+                $("lastChecked").textContent =
+                    "Last checked: " +
+                    new Date().toLocaleTimeString();
+            }
+
+        } catch (err) {
+
+            console.warn(err);
+
+        }
+
+    }, 30000);
+}
+
+// STOP AUTOMATIC CHECK
+
+function stopAutoRefresh() {
+
+    if (refreshTimer) {
+        clearInterval(refreshTimer);
+    }
+
+    refreshTimer = null;
+}
+
+// MANUAL REFRESH
+
+async function refreshDashboard() {
+
+    if (hasUnsavedForm()) {
+
+        showMessage(
+            "Save or finish your open form before refreshing.",
+            "error"
+        );
+
+        return;
+    }
+
+    await renderDashboard();
+
+    showMessage("Dashboard refreshed.");
+}
+
+// CHECK WHETHER A FORM IS ACTIVE
+
+function hasUnsavedForm() {
+
+    const active = document.activeElement;
+
+    return !!(
+        active &&
+        active.closest("#dashboardContent form") &&
+        active.type !== "submit"
+    );
+}
+
+// RENDER CORRECT DASHBOARD
+
+async function renderDashboard() {
+
+    if (!currentUser) return;
+
+    if (currentUser.role === "STUDENT") {
+        await renderStudent();
+
+    } else if (currentUser.role === "OFFICE") {
+        await renderOffice();
+
+    } else {
+        await renderAdmin();
+    }
+}
+
+// STATUS COLOR
+
+function statusClass(s) {
+
+    s = String(s || "").toLowerCase();
+
+    if (s.includes("delay") || s.includes("reject")) return s;
+
+    if (s.includes("ready") || s.includes("collect")) return s;
+
+    if (s.includes("processing") || s.includes("awaiting")) {
+        return "processing";
+    }
+
+    return "";
+}
+
+// STATUS BADGE
+
+function statusBadge(s) {
+
+    return `<span class="status ${statusClass(s)}">
+        ${esc(s)}
+    </span>`;
+}
+
+// HISTORY DISPLAY
+
+function historyHtml(history) {
+
+    if (!history || !history.length) {
+        return "<p class='muted'>No updates yet.</p>";
+    }
+
+    return `
+        <div class="history">
+            ${history.slice().reverse().map(h => `
+                <p>
+                    <strong>${esc(h.status)}</strong>
+                    — ${esc(h.note)}
+                    <br>
+                    <span class="muted">
+                        ${esc(h.time)} · By ${esc(h.actor)}
+                    </span>
+                </p>
+            `).join("")}
+        </div>
+    `;
+}
+
+// STUDENT PROGRESS
+
+function progressHtml(status) {
+
+    const stages = [
+        "Submitted",
+        "Under Verification",
+        "Processing",
+        "Awaiting Approval",
+        "Ready for Collection",
+        "Collected"
+    ];
+
+    const i = stages.indexOf(status);
+
+    return `
+        <div class="progress">
+            ${stages.map((s, n) => `
+                <span class="${i >= n && i >= 0 ? "done" : ""}">
+                    ${i >= n && i >= 0 ? "✓ " : ""}
+                    ${esc(s)}
+                </span>
+            `).join("")}
+        </div>
+    `;
+}
+
+// STUDENT PORTAL
+
+async function renderStudent() {
+
+    const requests = await api("/api/certificates");
+
+    const active = requests.filter(r =>
+        !["Collected", "Rejected"].includes(r.status)
+    ).length;
+
+    const ready = requests.filter(r =>
+        r.status === "Ready for Collection"
+    ).length;
+
+    $("dashboardContent").innerHTML = `
+
+        <h2>Student Portal</h2>
+
+        <p class="muted">
+            Welcome,
+            ${esc(currentUser.studentName)}
+            · ${esc(currentUser.usn)}
+            · ${esc(currentUser.department)}
+        </p>
+
+        <div class="grid">
+
+            <div class="stat">
+                <span>My Requests</span>
+                <strong>${requests.length}</strong>
+            </div>
+
+            <div class="stat">
+                <span>Active Requests</span>
+                <strong>${active}</strong>
+            </div>
+
+            <div class="stat">
+                <span>Ready for Collection</span>
+                <strong>${ready}</strong>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Request a Certificate</h2>
+
+            <form id="newRequestForm">
+
+                <label>Certificate Type</label>
+
+                <select name="certificateType" required>
+                    ${certificateTypes.map(t =>
+                        `<option>${esc(t)}</option>`
+                    ).join("")}
+                </select>
+
+                <label>Purpose</label>
+
+                <textarea
+                    name="purpose"
+                    required
+                    placeholder="Why do you need this certificate?"
+                ></textarea>
+
+                <label>Preferred expected date (optional)</label>
+
+                <input
+                    name="expectedDate"
+                    type="date"
+                    min="${new Date().toISOString().slice(0,10)}"
+                >
+
+                <button type="submit">
+                    Submit Certificate Request
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h2>My Certificate Tracking</h2>
+
+            <div id="studentRequestList">
+
+                ${requests.length
+                    ? requests.slice().reverse().map(r => `
+
+                    <article class="request">
+
+                        <h3>
+                            ${esc(r.certificateType)}
+                            · CERT-${esc(r.id)}
+                        </h3>
+
+                        <p>Purpose: ${esc(r.purpose)}</p>
+
+                        <p>Status: ${statusBadge(r.status)}</p>
+
+                        <p>Department: ${esc(r.department)}</p>
+
+                        <p>Submitted: ${esc(r.submittedAt)}</p>
+
+                        <p>
+                            Original expected date:
+                            ${esc(r.originalExpectedDate)}
+                        </p>
+
+                        <p>
+                            Current expected date:
+                            <strong>${esc(r.expectedDate)}</strong>
+                        </p>
+
+                        ${r.delayReason
+                            ? `<p><strong>Delay reason:</strong>
+                               ${esc(r.delayReason)}</p>`
+                            : ""}
+
+                        ${r.officeRemarks
+                            ? `<p><strong>Office remarks:</strong>
+                               ${esc(r.officeRemarks)}</p>`
+                            : ""}
+
+                        <p class="muted">
+                            Last updated:
+                            ${esc(r.updatedAt)}
+                            by ${esc(r.updatedBy)}
+                        </p>
+
+                        ${progressHtml(r.status)}
+
+                        <details>
+                            <summary>View tracking history</summary>
+                            ${historyHtml(r.history)}
+                        </details>
+
+                    </article>
+
+                `).join("")
+                    : "<p>No requests yet. Submit your first certificate request above.</p>"
+                }
+
+            </div>
+
+        </div>
+    `;
+
+    $("newRequestForm").addEventListener("submit", async e => {
+
+        e.preventDefault();
+
+        const form = e.currentTarget;
+
+        const data = Object.fromEntries(
+            new FormData(form).entries()
+        );
+
+        try {
+
+            await api("/api/certificates", {
+                method: "POST",
+                body: JSON.stringify(data)
+            });
+
+            showMessage("Certificate request submitted.");
+
+            await renderStudent();
+
+        } catch (err) {
+
+            showMessage(err.message, "error");
+
+        }
+
+    });
+}
+
+// OFFICE PORTAL
+
+async function renderOffice() {
+
+    const requests = await api(
+        "/api/certificates?department=" +
+        encodeURIComponent(selectedDepartment)
+    );
+
+    $("dashboardContent").innerHTML = `
+
+        <h2>Office Portal</h2>
+
+        <p class="muted">
+            Select a department. This is one Office login
+            for all six departments.
+        </p>
+
+        <div class="office-tabs" id="departmentTabs">
+
+            ${departments.map(d => `
+                <button
+                    type="button"
+                    class="${d === selectedDepartment ? "active" : ""}"
+                    data-dept="${esc(d)}"
+                >
+                    ${esc(d)}
+                </button>
+            `).join("")}
+
+        </div>
+
+        <div class="grid">
+
+            <div class="stat">
+                <span>${esc(selectedDepartment)} Requests</span>
+                <strong>${requests.length}</strong>
+            </div>
+
+            <div class="stat">
+                <span>Pending Review</span>
+                <strong>
+                    ${requests.filter(r =>
+                        ["Submitted", "Under Verification"].includes(r.status)
+                    ).length}
+                </strong>
+            </div>
+
+            <div class="stat">
+                <span>In Progress</span>
+                <strong>
+                    ${requests.filter(r =>
+                        ["Processing", "Awaiting Approval"].includes(r.status)
+                    ).length}
+                </strong>
+            </div>
+
+            <div class="stat">
+                <span>Delayed</span>
+                <strong>
+                    ${requests.filter(r => r.status === "Delayed").length}
+                </strong>
+            </div>
+
+            <div class="stat">
+                <span>Ready</span>
+                <strong>
+                    ${requests.filter(r =>
+                        r.status === "Ready for Collection"
+                    ).length}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>${esc(selectedDepartment)} Certificate Requests</h2>
+
+            <div id="officeRequestList">
+
+                ${requests.length
+                    ? requests.slice().reverse().map(r => `
+
+                    <article class="request">
+
+                        <h3>
+                            CERT-${esc(r.id)}
+                            · ${esc(r.certificateType)}
+                        </h3>
+
+                        <p>
+                            <strong>Student:</strong>
+                            ${esc(r.studentName)}
+                            ·
+                            <strong>USN:</strong>
+                            ${esc(r.usn)}
+                        </p>
+
+                        <p>
+                            <strong>Department:</strong>
+                            ${esc(r.department)}
+                            ·
+                            <strong>Username:</strong>
+                            ${esc(r.student)}
+                        </p>
+
+                        <p>Purpose: ${esc(r.purpose)}</p>
+
+                        <p>
+                            Current status:
+                            ${statusBadge(r.status)}
+                        </p>
+
+                        <p>
+                            Original date:
+                            ${esc(r.originalExpectedDate)}
+                            · Current date:
+                            <strong>${esc(r.expectedDate)}</strong>
+                        </p>
+
+                        <details class="office-action-tab">
+
+                            <summary>
+                                ✏️ &nbsp; Edit Request / Update Delay
+                            </summary>
+
+                            <form class="editForm" data-id="${esc(r.id)}">
+
+                                <div class="actions">
+
+                                    <div>
+                                        <label>Update status</label>
+
+                                        <select name="status">
+                                            ${statuses.map(s => `
+                                                <option ${s === r.status
+                                                    ? "selected"
+                                                    : ""}>
+                                                    ${esc(s)}
+                                                </option>
+                                            `).join("")}
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label>Revised expected date</label>
+
+                                        <input
+                                            name="expectedDate"
+                                            type="date"
+                                            value="${esc(r.expectedDate)}"
+                                            required
+                                        >
+                                    </div>
+
+                                    <div>
+                                        <label>Reason for delay</label>
+
+                                        <input
+                                            name="delayReason"
+                                            value="${esc(r.delayReason)}"
+                                            placeholder="e.g. Approval pending"
+                                        >
+                                    </div>
+
+                                    <div>
+                                        <label>Office remarks</label>
+
+                                        <input
+                                            name="officeRemarks"
+                                            value="${esc(r.officeRemarks)}"
+                                            placeholder="Message for the student"
+                                        >
+                                    </div>
+
+                                    <button type="submit">
+                                        Save Changes
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </details>
+
+                        <details class="office-action-tab">
+
+                            <summary>
+                                🕘 &nbsp; View History
+                            </summary>
+
+                            ${historyHtml(r.history)}
+
+                        </details>
+
+                    </article>
+
+                `).join("")
+                    : "<p>No requests for this department yet.</p>"
+                }
+
+            </div>
+
+        </div>
+
+        <p class="muted" id="lastChecked">
+            Auto-checks every 30 seconds.
+            Use Refresh to reload the visible requests.
+        </p>
+
+    `;
+
+    // DEPARTMENT TAB BUTTONS
+
+    $("departmentTabs")
+        .querySelectorAll("button")
+        .forEach(b => {
+
+            b.addEventListener("click", async () => {
+
+                selectedDepartment = b.dataset.dept;
+
+                await renderOffice();
+
+            });
+
+        });
+
+    // OFFICE EDIT FORM
+
+    document.querySelectorAll(".editForm")
+        .forEach(form => {
+
+            form.addEventListener("submit", async e => {
+
+                e.preventDefault();
+
+                const data = Object.fromEntries(
+                    new FormData(form).entries()
+                );
+
+                try {
+
+                    await api(
+                        "/api/certificates/" + form.dataset.id,
+                        {
+                            method: "PATCH",
+                            body: JSON.stringify(data)
+                        }
+                    );
+
+                    showMessage(
+                        "Request updated. The change is recorded in history."
+                    );
+
+                    await renderOffice();
+
+                } catch (err) {
+
+                    showMessage(err.message, "error");
+
+                }
+
+            });
+
+        });
+}
+
+// ADMIN PORTAL
+
+async function renderAdmin() {
+
+    const [requests, summary, students] = await Promise.all([
+
+        api("/api/certificates"),
+
+        api("/api/admin/summary"),
+
+        api("/api/admin/students")
+
+    ]);
+
+    const stats = [
+
+        ["Total Requests", summary.total],
+
+        ["Registered Students", summary.registeredStudents],
+
+        ["Submitted", summary.Submitted],
+
+        ["Under Verification", summary["Under Verification"]],
+
+        ["Processing", summary.Processing],
+
+        ["Delayed", summary.Delayed],
+
+        ["Ready for Collection", summary["Ready for Collection"]],
+
+        ["Collected", summary.Collected],
+
+        ["Overdue", summary.overdue]
+
+    ];
+
+    $("dashboardContent").innerHTML = `
+
+        <h2>Administrator Dashboard</h2>
+
+        <p class="muted">
+            View all six departments, registered students,
+            and certificate activity.
+        </p>
+
+        <div class="grid">
+
+            ${stats.map(([l,v]) => `
+                <div class="stat">
+                    <span>${esc(l)}</span>
+                    <strong>${v ?? 0}</strong>
+                </div>
+            `).join("")}
+
+        </div>
+
+        <!-- DEPARTMENT REPORT -->
+
+        <div class="card">
+
+            <h2>Requests by Department</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Number of Requests</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${Object.entries(summary.byDepartment || {})
+                            .map(([d,n]) => `
+                                <tr>
+                                    <td>${esc(d)}</td>
+                                    <td>${n}</td>
+                                </tr>
+                            `).join("")
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- CERTIFICATE REPORT -->
+
+        <div class="card">
+
+            <h2>Requests by Certificate Type</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Certificate Type</th>
+                            <th>Number of Requests</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${Object.entries(summary.byCertificateType || {})
+                            .map(([t,n]) => `
+                                <tr>
+                                    <td>${esc(t)}</td>
+                                    <td>${n}</td>
+                                </tr>
+                            `).join("")
+                            || "<tr><td colspan='2'>No data</td></tr>"
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- STUDENT DETAILS -->
+
+        <div class="card">
+
+            <h2>All Registered Students</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>USN</th>
+                            <th>Department</th>
+                            <th>Username</th>
+                            <th>Registered</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${students.map(s => `
+                            <tr>
+                                <td>${esc(s.studentName)}</td>
+                                <td>${esc(s.usn)}</td>
+                                <td>${esc(s.department)}</td>
+                                <td>${esc(s.username)}</td>
+                                <td>${esc(s.createdAt)}</td>
+                            </tr>
+                        `).join("")
+                        || "<tr><td colspan='5'>No students registered yet.</td></tr>"
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ALL REQUESTS -->
+
+        <div class="card">
+
+            <h2>All Certificate Requests</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student / USN</th>
+                            <th>Department</th>
+                            <th>Certificate</th>
+                            <th>Status</th>
+                            <th>Expected Date</th>
+                            <th>Updated</th>
+                            <th>Delay / Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${requests.slice().reverse().map(r => `
+                            <tr>
+
+                                <td>CERT-${esc(r.id)}</td>
+
+                                <td>
+                                    ${esc(r.studentName)}
+                                    <br>
+                                    ${esc(r.usn)}
+                                </td>
+
+                                <td>${esc(r.department)}</td>
+
+                                <td>${esc(r.certificateType)}</td>
+
+                                <td>${statusBadge(r.status)}</td>
+
+                                <td>${esc(r.expectedDate)}</td>
+
+                                <td>
+                                    ${esc(r.updatedAt)}
+                                    <br>
+                                    ${esc(r.updatedBy)}
+                                </td>
+
+                                <td>
+                                    ${esc(r.delayReason)}
+                                    <br>
+                                    ${esc(r.officeRemarks)}
+                                </td>
+
+                            </tr>
+                        `).join("")
+                        || "<tr><td colspan='8'>No requests</td></tr>"
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+// CHECK EXISTING LOGIN SESSION WHEN PAGE OPENS
+
+loadSession();
+
+</script>
+
+</body>
+</html>
