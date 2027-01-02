@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampusHub | Certificate & Scholarship Support</title>
+
+<style>
+:root{
+--purple:#5745a5;
+--deep:#35266f;
+--bg:#f5f4fb;
+--ink:#28243a;
+--muted:#77738a;
+--line:#e8e5f0;
+--white:#fff;
+--green:#16834b;
+--red:#bd3434;
+--amber:#a76a00;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:Arial,Helvetica,sans-serif
+}
+
+header{
+background:#fff;
+border-bottom:1px solid var(--line);
+padding:17px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:16px
+}
+
+header h1{
+font-size:22px;
+margin:0;
+color:var(--deep)
+}
+
+header p{
+margin:5px 0 0;
+color:var(--muted);
+font-size:13px
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.container{
+max-width:1200px;
+width:92%;
+margin:30px auto
+}
+
+.card{
+background:#fff;
+border:1px solid var(--line);
+border-radius:14px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #31235c0a
+}
+
+.login-card{
+max-width:480px;
+margin:55px auto
+}
+
+.hidden{display:none!important}
+
+h2{margin:0 0 8px;font-size:21px}
+h3{margin:0 0 12px;font-size:16px}
+
+.muted{
+color:var(--muted);
+font-size:13px;
+line-height:1.5
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin:14px 0 6px
+}
+
+input,select,textarea{
+width:100%;
+padding:11px 12px;
+border:1px solid #d9d5e4;
+border-radius:8px;
+background:#fff;
+color:var(--ink);
+font-size:14px
+}
+
+textarea{min-height:75px;resize:vertical}
+input[type=checkbox]{width:auto;margin-right:8px}
+
+button{
+border:0;
+border-radius:8px;
+background:var(--purple);
+color:white;
+padding:11px 16px;
+font-weight:700;
+cursor:pointer
+}
+
+button:hover{background:var(--deep)}
+
+button.secondary{
+background:#eeeaf8;
+color:var(--deep)
+}
+
+button.secondary:hover{background:#e2dcf3}
+
+button.danger{
+background:#fff0f0;
+color:var(--red)
+}
+
+button.danger:hover{background:#ffe0e0}
+
+button:disabled{opacity:.6;cursor:wait}
+
+.full{width:100%;margin-top:17px}
+
+.switch{
+text-align:center;
+margin-top:17px;
+font-size:13px
+}
+
+.switch button{
+padding:0;
+background:none;
+color:var(--purple);
+text-decoration:underline
+}
+
+.message{
+padding:12px 14px;
+border-radius:8px;
+margin-bottom:15px;
+font-size:14px
+}
+
+.message.success{background:#e8f7ee;color:var(--green)}
+.message.error{background:#fff0f0;color:var(--red)}
+
+.welcome{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap
+}
+
+.role-pill{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+background:#eeeaf8;
+color:var(--deep);
+font-size:12px;
+font-weight:700
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,minmax(150px,1fr));
+gap:14px;
+margin:18px 0
+}
+
+.stat{
+background:white;
+border:1px solid var(--line);
+border-radius:12px;
+padding:18px
+}
+
+.stat span{font-size:12px;color:var(--muted)}
+
+.stat strong{
+display:block;
+font-size:27px;
+color:var(--deep);
+margin-top:8px
+}
+
+.grid2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px
+}
+
+.table-wrap{overflow-x:auto}
+
+table{
+border-collapse:collapse;
+width:100%;
+min-width:760px;
+margin-top:12px
+}
+
+th,td{
+padding:12px 10px;
+border-bottom:1px solid var(--line);
+text-align:left;
+font-size:13px;
+vertical-align:top
+}
+
+th{background:#f2effa;color:var(--deep)}
+
+.badge{
+display:inline-block;
+padding:5px 9px;
+border-radius:20px;
+background:#eeeaf8;
+color:var(--deep);
+font-size:11px;
+font-weight:700
+}
+
+.badge.delayed,.badge.rejected{
+background:#ffeded;
+color:#b52e2e
+}
+
+.badge.collected,.badge.ready-for-collection{
+background:#e8f7ee;
+color:#137b45
+}
+
+.badge.need-documents{
+background:#fff5df;
+color:#946000
+}
+
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:15px 0
+}
+
+.tabs button.active{background:var(--deep);color:#fff}
+
+.form-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px
+}
+
+.hint{
+font-size:12px;
+color:var(--muted);
+margin-top:5px
+}
+
+.file-link{
+color:var(--purple);
+font-weight:700;
+text-decoration:none
+}
+
+.file-link:hover{text-decoration:underline}
+
+.admin-note{
+background:#f5f2ff;
+border-left:4px solid var(--purple);
+padding:13px;
+border-radius:7px;
+font-size:13px;
+color:#504779
+}
+
+.section-title{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap
+}
+
+.small-btn{padding:7px 10px;font-size:12px}
+
+.empty{
+padding:25px;
+text-align:center;
+color:var(--muted)
+}
+
+.hero{text-align:center;padding:30px 10px 18px}
+
+.hero-mark{
+width:62px;
+height:62px;
+border-radius:18px;
+background:linear-gradient(135deg,#6c58c0,#35266f);
+color:#fff;
+display:grid;
+place-items:center;
+font-size:28px;
+font-weight:800;
+margin:0 auto 18px
+}
+
+.hero h2{font-size:27px;color:var(--deep)}
+
+.hero p{
+max-width:560px;
+margin:10px auto 20px
+}
+
+.portal-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+max-width:1120px;
+margin:42px auto 20px
+}
+
+.portal-card{
+min-height:270px;
+border:0;
+border-radius:22px;
+padding:28px;
+color:#fff;
+position:relative;
+overflow:hidden;
+cursor:pointer;
+box-shadow:0 16px 34px #2d22521c;
+transition:transform .25s,box-shadow .25s
+}
+
+.portal-card:before{
+content:"";
+position:absolute;
+width:190px;
+height:190px;
+border-radius:50%;
+right:-65px;
+top:-72px;
+background:#ffffff1c
+}
+
+.portal-card:after{
+content:"";
+position:absolute;
+width:120px;
+height:120px;
+border-radius:50%;
+right:35px;
+bottom:-76px;
+background:#ffffff12
+}
+
+.portal-card:hover{
+transform:translateY(-7px);
+box-shadow:0 22px 42px #2d225233
+}
+
+.portal-card.student-card{
+background:linear-gradient(145deg,#6047c7,#9276ef)
+}
+
+.portal-card.office-card{
+background:linear-gradient(145deg,#087f83,#35b8a0)
+}
+
+.portal-card.admin-card{
+background:linear-gradient(145deg,#d36b53,#f2a45c)
+}
+
+.portal-card strong{
+display:block;
+color:#fff;
+font-size:21px;
+margin-top:20px
+}
+
+.portal-card span{
+display:block;
+color:#f5f3ff;
+font-size:13px;
+line-height:1.7;
+margin-top:7px
+}
+
+.portal-icon{
+width:58px;
+height:58px;
+border-radius:18px;
+background:#ffffff26;
+color:#fff;
+display:grid;
+place-items:center;
+font-size:27px;
+margin:0
+}
+
+.welcome-screen{
+min-height:calc(100vh - 76px);
+margin:0!important;
+border:0;
+border-radius:0;
+background:
+radial-gradient(circle at 15% 20%,#8c78e8 0,transparent 34%),
+radial-gradient(circle at 88% 75%,#38b7a5 0,transparent 30%),
+linear-gradient(125deg,#24134f,#49318b 55%,#176f80);
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:48px 6%;
+box-shadow:none
+}
+
+.welcome-screen .hero{max-width:850px}
+
+.welcome-screen .hero h2{
+font-size:clamp(34px,5vw,62px);
+line-height:1.08;
+color:#fff
+}
+
+.welcome-screen .hero p{
+max-width:650px;
+color:#e8e4ff;
+font-size:16px;
+line-height:1.8;
+margin:22px auto 30px
+}
+
+.welcome-screen .hero-mark{
+width:82px;
+height:82px;
+border-radius:26px;
+background:linear-gradient(135deg,#f5d76e,#ff8d9e);
+color:#35266f;
+font-size:34px
+}
+
+.welcome-screen button{
+background:linear-gradient(100deg,#ffd66e,#ff9e8d);
+color:#312052;
+padding:15px 34px;
+border-radius:30px;
+font-size:15px
+}
+
+.portal-screen{
+min-height:calc(100vh - 76px);
+margin:0!important;
+border:0;
+border-radius:0;
+background:linear-gradient(135deg,#f5f2ff,#eaf9f8);
+padding:54px 7%;
+box-shadow:none
+}
+
+.portal-screen .hero h2{
+font-size:clamp(28px,4vw,42px);
+color:#35266f
+}
+
+.app-shell{
+display:grid;
+grid-template-columns:245px minmax(0,1fr);
+gap:22px;
+max-width:1500px;
+margin:0 auto;
+align-items:start
+}
+
+#dashboard{width:100%;padding:24px 3.5%}
+
+.sidebar{
+position:sticky;
+top:18px;
+min-height:calc(100vh - 130px);
+background:linear-gradient(165deg,#30205f,#5844a2 70%,#286d7d);
+border-radius:18px;
+padding:22px 15px;
+color:#fff;
+box-shadow:0 12px 30px #31235c22
+}
+
+.side-brand{
+padding:8px 10px 24px;
+border-bottom:1px solid #ffffff2b;
+margin-bottom:18px
+}
+
+.side-brand strong{display:block;font-size:18px}
+.side-brand small{display:block;color:#d9d2ff;margin-top:5px;font-size:11px}
+
+.side-nav{display:grid;gap:8px}
+
+.side-nav button{
+width:100%;
+text-align:left;
+background:transparent;
+color:#e9e4ff;
+padding:13px 14px;
+border-radius:10px;
+font-size:13px
+}
+
+.side-nav button:hover,.side-nav button.active{
+background:#ffffff22;
+color:#fff
+}
+
+.workspace{min-width:0}
+
+.nav-mark{
+display:inline-block;
+width:24px;
+font-size:16px
+}
+
+.student-format-panel{
+margin-top:15px;
+padding:16px;
+background:#f8f6ff;
+border:1px solid #e5e0f5;
+border-radius:12px
+}
+
+.doc-checks{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;
+margin-top:9px
+}
+
+.doc-check{
+display:flex;
+align-items:center;
+gap:8px;
+border:1px solid var(--line);
+padding:9px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:500;
+margin:0
+}
+
+.doc-check input{width:auto;margin:0}
+
+.review-ok{color:var(--green);font-weight:800;font-size:18px}
+.review-no{color:var(--red);font-weight:800;font-size:18px}
+
+.file-preview{
+padding:12px;
+background:#f7f5fc;
+border:1px solid var(--line);
+border-radius:9px;
+margin:12px 0
+}
+
+.file-size{
+font-size:12px;
+color:var(--deep);
+font-weight:700;
+margin-top:6px
+}
+
+@media(max-width:850px){
+.app-shell{grid-template-columns:1fr}
+.sidebar{position:static;min-height:auto;padding:14px}
+.side-brand{padding-bottom:12px;margin-bottom:10px}
+.side-nav{display:flex;overflow-x:auto}
+.side-nav button{white-space:nowrap;width:auto}
+.portal-grid{grid-template-columns:1fr}
+.portal-card{min-height:210px}
+#dashboard{padding:14px 3%}
+}
+
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid2,.form-row{grid-template-columns:1fr}
+}
+
+@media(max-width:480px){
+.stats{grid-template-columns:1fr 1fr}
+.card{padding:16px}
+header{padding:14px 3%}
+.doc-checks{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<h1>SmartCampusHub</h1>
+<p>Certificate Requests & Scholarship Document Support</p>
+</div>
+
+<div class="header-right">
+<span id="signedInAs" class="muted"></span>
+<button id="logoutButton" class="secondary hidden" onclick="logout()">Logout</button>
+</div>
+</header>
+
+<main class="container">
+
+<div id="message" class="hidden"></div>
+
+<section id="welcomeSection" class="card welcome-screen">
+<div class="hero">
+<div class="hero-mark">S</div>
+<h2>Welcome to SmartCampusHub</h2>
+<p class="muted">
+A single place to request college certificates, submit supporting
+documents and track every update from the office.
+</p>
+<button type="button" onclick="showPortals()">Get Started</button>
+</div>
+</section>
+
+<section id="portalSection" class="card portal-screen hidden">
+
+<div class="hero">
+<h2>Choose Your Portal</h2>
+<p class="muted">Select how you want to continue.</p>
+</div>
+
+<div class="portal-grid">
+
+<div class="portal-card student-card"
+role="button" tabindex="0"
+onclick="choosePortal('STUDENT')">
+<span class="portal-icon">♙</span>
+<strong>Student Portal</strong>
+<span>Register, request certificates, submit documents and follow every update.</span>
+</div>
+
+<div class="portal-card office-card"
+role="button" tabindex="0"
+onclick="choosePortal('OFFICE')">
+<span class="portal-icon">▤</span>
+<strong>Office Portal</strong>
+<span>Review student requests, view uploaded PDFs and update requirements.</span>
+</div>
+
+<div class="portal-card admin-card"
+role="button" tabindex="0"
+onclick="choosePortal('ADMIN')">
+<span class="portal-icon">◈</span>
+<strong>Administrator</strong>
+<span>Monitor registrations, certificate activity and pending work.</span>
+</div>
+
+</div>
+
+<p class="switch">
+<button type="button" onclick="backToWelcome()">Back</button>
+</p>
+
+</section>
+
+<section id="loginSection" class="card login-card hidden">
+
+<div id="loginPanel">
+
+<h2 id="loginTitle">Student Login</h2>
+<p class="muted" id="loginDescription">Sign in to your student account.</p>
+
+<form id="loginForm">
+
+<input type="hidden" id="role" name="role">
+
+<label for="username">Username or USN</label>
+<input id="username" name="username"
+autocomplete="username"
+placeholder="Enter username or USN" required>
+
+<label for="password">Password</label>
+<input id="password" name="password"
+type="password"
+autocomplete="current-password" required>
+
+<button class="full" type="submit">Login</button>
+
+</form>
+
+<p class="switch" id="forgotLink">
+<button type="button" onclick="showForgotPassword()">Forgot Password?</button>
+</p>
+
+<p class="switch" id="registerLink">
+New student?
+<button type="button" onclick="showRegister()">Create an account</button>
+</p>
+
+<p class="muted" id="demoCredentials"></p>
+
+<p class="switch">
+<button type="button" onclick="backToPortals()">Change Portal</button>
+</p>
+
+</div>
+
+<div id="forgotPasswordPanel" class="hidden">
+
+<h2>Reset Student Password</h2>
+<p class="muted">Enter the registered username and USN to set a new password.</p>
+
+<form id="forgotPasswordForm">
+
+<label>Registered Username</label>
+<input name="username" required>
+
+<label>Registered USN</label>
+<input name="usn" required>
+
+<label>New Password</label>
+<input name="newPassword" type="password" minlength="8" required>
+
+<label>Confirm New Password</label>
+<input id="confirmNewPassword" type="password" minlength="8" required>
+
+<button class="full" type="submit">Reset Password</button>
+
+</form>
+
+<p class="switch">
+<button type="button" onclick="showLogin()">Back to Login</button>
+</p>
+
+</div>
+
+<div id="registerPanel" class="hidden">
+
+<h2>Student Registration</h2>
+<p class="muted">Create your SmartCampusHub account.</p>
+
+<form id="registerForm">
+
+<label>Full Name</label>
+<input name="studentName" required maxlength="100">
+
+<label>USN</label>
+<input name="usn" required maxlength="30"
+placeholder="Example: 4GW25CI053">
+
+<label>Department</label>
+<select name="department" required>
+<option value="">Select department</option>
+<option>CSE</option>
+<option>CSE AIML</option>
+<option>AI & DS</option>
+<option>ISC</option>
+<option>EC</option>
+<option>EEE</option>
+</select>
+
+<label>Create Username</label>
+<input name="username" required minlength="4">
+
+<label>Create Password</label>
+<input name="password" type="password" required minlength="8">
+
+<button class="full" type="submit">Register</button>
+
+</form>
+
+<p class="switch">
+<button type="button" onclick="showLogin()">Back to Login</button>
+</p>
+
+</div>
+
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="app-shell">
+
+<aside class="sidebar">
+
+<div class="side-brand">
+<strong>SmartCampusHub</strong>
+<small id="sideRole">Portal Workspace</small>
+</div>
+
+<nav class="side-nav" id="sideNav"></nav>
+
+</aside>
+
+<div class="workspace">
+
+<div class="card welcome">
+
+<div>
+<h2 id="dashboardTitle">Dashboard</h2>
+<p id="welcomeText" class="muted"></p>
+</div>
+
+<span id="roleBadge" class="role-pill"></span>
+
+</div>
+
+<div id="dashboardContent"></div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>SmartCampusHub · Certificate Request Management</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let selectedDepartment = "ALL";
+let currentRequests = [];
+let activePanel = "overviewPanel";
+
+const STATUSES = [
+"Submitted",
+"Under Verification",
+"Processing",
+"Awaiting Approval",
+"Delayed",
+"Need Documents",
+"Ready for Collection",
+"Collected",
+"Rejected"
+];
+
+const COMMON_DOCS = [
+"Aadhaar Card",
+"College ID Card",
+"Student Photo",
+"Parent / Guardian Aadhaar Card",
+"Parent / Guardian ID Proof",
+"Fee Receipt",
+"Admission Acknowledgement",
+"SSLC / 10th Marks Card",
+"PUC / 12th Marks Card",
+"Diploma Marks Card",
+"All Semester Marks Cards",
+"Previous Semester Marks Card",
+"Transfer Certificate",
+"Migration Certificate",
+"Caste Certificate",
+"Income Certificate",
+"Ration Card",
+"Domicile / Residence Certificate",
+"Bank Passbook First Page",
+"Passport Copy",
+"PAN Card",
+"No-Dues Certificate",
+"Library Clearance",
+"Hostel Clearance",
+"Department Clearance",
+"Attendance Report",
+"Bonafide Application Letter",
+"Parent Request Letter",
+"Scholarship Sanction Letter",
+"Scholarship Portal Acknowledgement",
+"Other Document"
+];
+
+const DOCS = {
+"Bonafide / Study Certificate": COMMON_DOCS,
+
+"Transfer Certificate": [
+"Aadhaar Card",
+"College ID Card",
+"All Semester Marks Cards",
+"No-Dues Certificate",
+"Library Clearance",
+"Hostel Clearance",
+"Department Clearance",
+"Fee Clearance",
+"Parent Request Letter",
+"Admission Acknowledgement",
+"Other Document"
+],
+
+"Character Certificate": [
+"Aadhaar Card",
+"College ID Card",
+"Attendance Report",
+"Department Clearance",
+"No-Dues Certificate",
+"Library Clearance",
+"Hostel Clearance",
+"Conduct / Discipline Clearance",
+"Parent Request Letter",
+"Other Document"
+],
+
+"Course Completion Certificate": [
+"Aadhaar Card",
+"College ID Card",
+"All Semester Marks Cards",
+"Course Completion Approval",
+"No-Dues Certificate",
+"Department Clearance",
+"Fee Clearance",
+"Other Document"
+],
+
+"Marks Card / Transcript Request": [
+"Aadhaar Card",
+"College ID Card",
+"Fee Receipt",
+"Previous Semester Marks Card",
+"Exam Hall Ticket",
+"Other Document"
+],
+
+"Fee Structure / Fee Paid Certificate": [
+"Aadhaar Card",
+"College ID Card",
+"Fee Receipt",
+"Admission Acknowledgement",
+"Scholarship Sanction Letter",
+"Other Document"
+],
+
+"Medium of Instruction Certificate": [
+"Aadhaar Card",
+"College ID Card",
+"All Semester Marks Cards",
+"Admission Acknowledgement",
+"Other Document"
+],
+
+"Internship / Project Permission Letter": [
+"Aadhaar Card",
+"College ID Card",
+"Internship Offer Letter",
+"Company Details",
+"Parent Consent Letter",
+"Other Document"
+],
+
+"Other College Certificate": COMMON_DOCS
+};
+
+function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+function showMessage(t, type = "success") {
+
+    const b = $("message");
+
+    b.textContent = t;
+    b.className = "message " + type;
+    b.classList.remove("hidden");
+
+    setTimeout(() => b.classList.add("hidden"), 6500);
+}
+
+async function api(url, options = {}) {
+
+    const r = await fetch(url, {
+        ...options,
+        headers: { ...(options.headers || {}) }
+    });
+
+    let d;
+
+    try {
+        d = await r.json();
+    } catch {
+        d = { message: await r.text() };
+    }
+
+    if (!r.ok) {
+        throw new Error(d.message || "Request failed");
+    }
+
+    return d.data;
+}
+
+function formBody(f) {
+    return new URLSearchParams(new FormData(f));
+}
+
+function showPortals() {
+    $("welcomeSection").classList.add("hidden");
+    $("portalSection").classList.remove("hidden");
+}
+
+function backToWelcome() {
+    $("portalSection").classList.add("hidden");
+    $("welcomeSection").classList.remove("hidden");
+}
+
+function choosePortal(role) {
+
+    $("portalSection").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+
+    $("role").value = role;
+
+    $("loginTitle").textContent =
+        role === "STUDENT" ? "Student Login" :
+        role === "OFFICE" ? "Office Login" :
+        "Administrator Login";
+
+    $("loginDescription").textContent =
+        role === "STUDENT"
+        ? "Sign in with your username or USN."
+        : "Sign in to the " + role.toLowerCase() + " portal.";
+
+    $("forgotLink").classList.toggle("hidden", role !== "STUDENT");
+    $("registerLink").classList.toggle("hidden", role !== "STUDENT");
+
+    $("demoCredentials").textContent =
+        role === "OFFICE"
+        ? "Office demo: officer / Office@123"
+        : role === "ADMIN"
+        ? "Admin demo: admin / Admin@123"
+        : "";
+
+    showLogin();
+}
+
+function backToPortals() {
+    $("loginSection").classList.add("hidden");
+    $("portalSection").classList.remove("hidden");
+}
+
+function showRegister() {
+    $("loginPanel").classList.add("hidden");
+    $("forgotPasswordPanel").classList.add("hidden");
+    $("registerPanel").classList.remove("hidden");
+}
+
+function showForgotPassword() {
+    $("loginPanel").classList.add("hidden");
+    $("registerPanel").classList.add("hidden");
+    $("forgotPasswordPanel").classList.remove("hidden");
+}
+
+function showLogin() {
+    $("registerPanel").classList.add("hidden");
+    $("forgotPasswordPanel").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+}
+
+$("registerForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    try {
+
+        await api("/api/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formBody(e.target)
+        });
+
+        e.target.reset();
+        showLogin();
+
+        showMessage("Registration successful. You can now log in.");
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+});
+
+$("loginForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    try {
+
+        currentUser = await api("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formBody(e.target)
+        });
+
+        await openDashboard();
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+});
+
+$("forgotPasswordForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    const f = e.target;
+
+    if (f.newPassword.value !== $("confirmNewPassword").value) {
+        showMessage("The new passwords do not match.", "error");
+        return;
+    }
+
+    try {
+
+        await api("/api/reset-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formBody(f)
+        });
+
+        f.reset();
+        showLogin();
+
+        showMessage("Password reset successful. Please log in again.");
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+});
+
+async function openDashboard() {
+
+    $("welcomeSection").classList.add("hidden");
+    $("portalSection").classList.add("hidden");
+    $("loginSection").classList.add("hidden");
+
+    $("dashboard").classList.remove("hidden");
+    $("logoutButton").classList.remove("hidden");
+
+    $("signedInAs").textContent = currentUser.username;
+
+    $("dashboardTitle").textContent = {
+        STUDENT: "Student Portal",
+        OFFICE: "Office Portal",
+        ADMIN: "Administrator Portal"
+    }[currentUser.role];
+
+    $("welcomeText").textContent =
+        currentUser.role === "STUDENT"
+        ? `${currentUser.studentName} · ${currentUser.usn} · ${currentUser.department}`
+        : `Welcome, ${currentUser.username}`;
+
+    $("roleBadge").textContent = currentUser.role;
+    $("sideRole").textContent = currentUser.role + " WORKSPACE";
+
+    renderSidebar();
+
+    await refreshDashboard();
+}
+
+function renderSidebar() {
+
+    const menus = {
+
+        STUDENT: [
+            ["overviewPanel", "◫", "Overview"],
+            ["certificatePanel", "＋", "Request Certificate"],
+            ["requestsPanel", "▣", "My Certificates"]
+        ],
+
+        OFFICE: [
+            ["overviewPanel", "◫", "Overview"],
+            ["reviewPanel", "▤", "Review Requests"]
+        ],
+
+        ADMIN: [
+            ["overviewPanel", "◫", "Overview"],
+            ["departmentsPanel", "▦", "Departments"],
+            ["certificatesPanel", "▣", "Certificates"],
+            ["studentsPanel", "♙", "Registered Students"]
+        ]
+    };
+
+    activePanel = "overviewPanel";
+
+    $("sideNav").innerHTML = menus[currentUser.role]
+        .map((m, i) => `
+            <button type="button"
+                class="${i === 0 ? "active" : ""}"
+                data-target="${m[0]}">
+                <span class="nav-mark">${m[1]}</span>
+                ${m[2]}
+            </button>
+        `).join("");
+
+    document.querySelectorAll("#sideNav [data-target]")
+        .forEach(b => {
+            b.addEventListener("click", () => {
+                activatePanel(b.dataset.target);
+            });
+        });
+}
+
+function activatePanel(panelId) {
+
+    const sections = [
+        ...$("dashboardContent").children
+    ].filter(el => el.tagName === "SECTION");
+
+    if (!sections.some(el => el.id === panelId)) return;
+
+    activePanel = panelId;
+
+    sections.forEach(el => {
+        el.classList.toggle("hidden", el.id !== panelId);
+    });
+
+    document.querySelectorAll("#sideNav button").forEach(b => {
+        b.classList.toggle(
+            "active",
+            b.dataset.target === panelId
+        );
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function refreshDashboard() {
+
+    try {
+
+        if (currentUser.role === "STUDENT") {
+            await renderStudent();
+        }
+
+        if (currentUser.role === "OFFICE") {
+            await renderOffice();
+        }
+
+        if (currentUser.role === "ADMIN") {
+            await renderAdmin();
+        }
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+}
+
+function statCards(items) {
+
+    return `
+        <div class="stats">
+            ${items.map(([n, v]) => `
+                <div class="stat">
+                    <span>${esc(n)}</span>
+                    <strong>${v}</strong>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+function badge(s) {
+    return `
+        <span class="badge ${String(s).toLowerCase().replaceAll(" ", "-")}">
+            ${esc(s)}
+        </span>
+    `;
+}
+
+function officeTick(r) {
+
+    return r.officeUpdated
+        ? '<span class="review-ok">✓ Updated</span>'
+        : '<span class="review-no">✕ Not updated</span>';
+}
+
+function requestTable(rows, showStudent = true, allowCancel = false, allowOfficeEdit = false) {
+
+    if (!rows.length) {
+        return '<div class="empty">No certificate requests found.</div>';
+    }
+
+    return `
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr>
+        <th>Request ID</th>
+        ${showStudent ? "<th>Student / USN</th>" : ""}
+        <th>Department</th>
+        <th>Certificate</th>
+        <th>Expected Date</th>
+        <th>Status / Required Documents</th>
+        <th>Document Format / Submission</th>
+        <th>Uploaded PDF</th>
+        ${showStudent ? "<th>Office Review</th>" : ""}
+        ${allowCancel || allowOfficeEdit ? "<th>Action</th>" : ""}
+    </tr>
+    </thead>
+
+    <tbody>
+    ${rows.map(r => `
+    <tr>
+        <td>CERT-${r.id}</td>
+
+        ${showStudent ? `
+        <td>
+            ${esc(r.studentName)}<br>
+            <b>${esc(r.usn)}</b>
+        </td>` : ""}
+
+        <td>${esc(r.department)}</td>
+        <td>${esc(r.certificateType)}</td>
+        <td>${esc(r.expectedDate)}</td>
+
+        <td>
+            ${badge(r.status)}
+            ${r.requiredDocs?.length
+                ? `<br><small><b>Needed:</b> ${esc(r.requiredDocs.join(", "))}</small>`
+                : ""}
+            ${r.officeRemarks
+                ? `<br><small><b>Office:</b> ${esc(r.officeRemarks)}</small>`
+                : ""}
+        </td>
+
+        <td>
+            ${esc(r.documentFormat || "Hardcopy")}<br>
+            <small>${esc(r.hardCopyStatus || r.digitalOption || "Not Submitted")}</small>
+        </td>
+
+        <td>
+            ${r.signedFileName
+                ? `<a class="file-link" href="/files/${encodeURIComponent(r.signedFileName)}" target="_blank" download>Download signed PDF</a>`
+                : (r.fileName
+                    ? `<a class="file-link" href="/files/${encodeURIComponent(r.fileName)}" target="_blank">${esc(r.fileName)}</a>`
+                    : "Not uploaded")}
+        </td>
+
+        ${showStudent ? `<td>${officeTick(r)}</td>` : ""}
+
+        ${allowCancel || allowOfficeEdit ? `
+        <td>
+            ${allowCancel
+                ? (r.status === "Submitted"
+                    ? `<button class="danger small-btn"
+                        onclick="cancelRequest(${r.id})">Cancel</button>`
+                    : "—")
+                : `<button type="button" class="secondary small-btn"
+                    data-review-request="${r.id}">Update</button>`}
+        </td>` : ""}
+    </tr>
+    `).join("")}
+    </tbody>
+    </table>
+    </div>
+    `;
+}
+
+async function renderStudent() {
+
+    currentRequests = await api("/api/certificates");
+
+    const pending = currentRequests.filter(
+        r => !["Collected", "Rejected", "Ready for Collection"].includes(r.status)
+    ).length;
+
+    const ready = currentRequests.filter(
+        r => r.status === "Ready for Collection"
+    ).length;
+
+    $("dashboardContent").innerHTML = `
+
+    <section id="overviewPanel" class="panel-anchor">
+        ${statCards([
+            ["My Requests", currentRequests.length],
+            ["In Progress", pending],
+            ["Ready for Collection", ready],
+            ["Documents Needed",
+                currentRequests.filter(r => r.status === "Need Documents").length]
+        ])}
+    </section>
+
+    <section id="certificatePanel" class="card panel-anchor">
+
+        <h2>Submit Certificate Request</h2>
+
+        <p class="muted">
+            Choose one document format. The form will show only the matching submission details.
+        </p>
+
+        <form id="certificateForm" enctype="multipart/form-data">
+
+            <div class="form-row">
+
+                <div>
+                    <label>Certificate Type</label>
+
+                    <select name="certificateType" required>
+                        ${Object.keys(DOCS).map(t =>
+                            `<option>${esc(t)}</option>`
+                        ).join("")}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Expected Date</label>
+                    <input type="date"
+                        name="expectedDate"
+                        required
+                        min="${new Date().toISOString().slice(0, 10)}">
+                </div>
+
+            </div>
+
+            <label>Purpose</label>
+
+            <textarea name="purpose"
+                required
+                placeholder="Explain why you need this certificate"></textarea>
+
+            <label>Document Format</label>
+
+            <select name="documentFormat" id="documentFormat" required>
+                <option value="">Select document format</option>
+                <option value="Hardcopy">Hardcopy</option>
+                <option value="Soft Copy">Soft Copy (I will upload my PDF)</option>
+                <option value="Digital Signature">Digital Signature (Office provides signed PDF)</option>
+            </select>
+
+            <div id="hardcopyPanel" class="student-format-panel hidden">
+
+                <label>Hardcopy Submission Status</label>
+
+                <select name="hardCopyStatus" id="hardCopyStatus">
+                    <option value="Hardcopy Submitted">Hardcopy Submitted</option>
+                    <option value="Not Submitted">Not Submitted</option>
+                </select>
+
+            </div>
+
+            <div id="digitalOnlyInfo" class="student-format-panel hidden">
+                <div class="hint">Upload the certificate PDF that needs the principal's digital signature. The Office will review it and return the digitally signed PDF.</div>
+                <label>Document Name</label>
+                <select name="digitalDocumentName" id="digitalDocumentName">
+                    <option value="">Select document name</option>
+                    ${COMMON_DOCS.map(d => `<option>${esc(d)}</option>`).join("")}
+                </select>
+                <label>Upload PDF for principal signature</label>
+                <input type="file" name="digitalDocument" id="digitalDocumentFile" accept="application/pdf,.pdf">
+                <div class="hint">PDF only · Maximum file size 10 MB. Saved as USN_DocumentName.pdf.</div>
+            </div>
+
+            <div id="uploadPanel" class="student-format-panel hidden">
+
+                <label>Document Name</label>
+
+                <select name="documentName" id="documentName">
+                    <option value="">Select document name</option>
+
+                    ${COMMON_DOCS.map(d =>
+                        `<option>${esc(d)}</option>`
+                    ).join("")}
+                </select>
+
+                <label>Upload PDF</label>
+
+                <input type="file"
+                    name="document"
+                    id="documentFile"
+                    accept="application/pdf,.pdf">
+
+                <div class="hint">
+                    PDF only · Maximum file size 10 MB.
+                    The system saves the PDF as USN_DocumentName.pdf.
+                </div>
+
+                <div id="expectedFilename" class="file-size">
+                    Expected filename: Select a document name
+                </div>
+
+                <div id="fileSize" class="file-size">
+                    No file selected
+                </div>
+
+                <div id="uploadedFileStatus" class="file-size"></div>
+
+                <button type="button"
+                    class="secondary small-btn"
+                    id="clearFile">
+                    Remove file
+                </button>
+
+            </div>
+
+            <button type="submit">Submit Certificate Request</button>
+
+        </form>
+
+    </section>
+
+    <section id="requestsPanel" class="card panel-anchor">
+
+        <div class="section-title">
+            <h2>My Certificate Requests</h2>
+            <button class="secondary" onclick="renderStudent()">Refresh</button>
+        </div>
+
+        ${requestTable(currentRequests, false, true)}
+
+        <p class="muted">
+            Green tick means the office has updated your request.
+            Red cross means it is still waiting for an office update.
+            You can cancel a request while its status is Submitted.
+        </p>
+
+    </section>
+    `;
+
+    $("documentFormat").addEventListener("change", () => {
+
+        const v = $("documentFormat").value;
+
+        $("hardcopyPanel").classList.toggle(
+            "hidden", v !== "Hardcopy"
+        );
+
+        $("uploadPanel").classList.toggle(
+            "hidden", v !== "Soft Copy"
+        );
+        $("digitalOnlyInfo").classList.toggle(
+            "hidden", v !== "Digital Signature"
+        );
+    });
+
+    $("documentName").addEventListener(
+        "change", updateExpectedFilename
+    );
+
+    $("documentFile").addEventListener(
+        "change", showFileSize
+    );
+
+    $("clearFile").addEventListener("click", () => {
+
+        $("documentFile").value = "";
+        showFileSize();
+    });
+
+    $("certificateForm").addEventListener(
+        "submit", submitCertificate
+    );
+
+    activatePanel(activePanel);
+}
+
+function updateExpectedFilename() {
+
+    const doc = $("documentName")?.value || "";
+
+    const usn = (currentUser?.usn || "")
+        .replace(/[^A-Za-z0-9_-]+/g, "_");
+
+    const safeDoc = doc.trim()
+        .replace(/[^A-Za-z0-9_-]+/g, "_")
+        .replace(/_+/g, "_");
+
+    if ($("expectedFilename")) {
+
+        $("expectedFilename").textContent = doc
+            ? `Expected filename: ${usn}_${safeDoc}.pdf`
+            : "Expected filename: Select a document name";
+    }
+}
+
+function showFileSize() {
+
+    const f = $("documentFile").files[0];
+
+    if (!f) {
+
+        $("fileSize").textContent = "No file selected";
+        $("uploadedFileStatus").textContent = "";
+
+        return;
+    }
+
+    const mb = f.size / (1024 * 1024);
+
+    $("fileSize").textContent =
+        `File size: ${mb.toFixed(2)} MB / 10 MB`;
+
+    if (!f.name.toLowerCase().endsWith(".pdf")
+            || (f.type && f.type !== "application/pdf")) {
+
+        $("uploadedFileStatus").textContent =
+            "✕ Invalid file — choose a PDF.";
+
+        showMessage("Please select a PDF file only.", "error");
+
+        return;
+    }
+
+    if (mb > 10) {
+
+        $("uploadedFileStatus").textContent =
+            "✕ File exceeds 10 MB.";
+
+        showMessage("PDF must be 10 MB or smaller.", "error");
+
+        return;
+    }
+
+    $("uploadedFileStatus").textContent =
+        `✓ PDF selected and ready to upload: ${f.name}`;
+
+    updateExpectedFilename();
+}
+
+async function submitCertificate(e) {
+
+    e.preventDefault();
+
+    const f = e.target;
+    const file = $("documentFile").files[0];
+    const digitalFile = $("digitalDocumentFile")?.files[0];
+    const format = $("documentFormat").value;
+
+    if (!format) {
+        showMessage("Choose Hardcopy, Soft Copy, or Digital Signature.", "error");
+        return;
+    }
+
+    if (format === "Digital Signature" && !$("digitalDocumentName")?.value) {
+        showMessage("Choose the document name.", "error"); return;
+    }
+
+    if (format === "Soft Copy" || format === "Digital Signature") {
+        const selectedFile = format === "Digital Signature" ? digitalFile : file;
+        if (!selectedFile) { showMessage("Upload the required PDF file.", "error"); return; }
+        if (!selectedFile.name.toLowerCase().endsWith(".pdf") || selectedFile.size < 5 || selectedFile.size > 10 * 1024 * 1024) { showMessage("Upload a valid PDF file of 10 MB or less.", "error"); return; }
+        if (format === "Digital Signature") {
+            const head = await selectedFile.slice(0, 5).text();
+            if (head !== "%PDF-") { showMessage("The uploaded file is not a valid PDF.", "error"); return; }
+        }
+    }
+
+    if (format === "Soft Copy") {
+
+        if (!file) {
+            showMessage("Upload the PDF for the soft copy / digital signature request.", "error");
+            return;
+        }
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+            showMessage("Please upload a PDF file only.", "error");
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            showMessage("PDF must be 10 MB or smaller.", "error");
+            return;
+        }
+
+        if (!$("documentName").value) {
+            showMessage("Choose the document name.", "error");
+            return;
+        }
+    }
+
+    try {
+
+        const formData = new FormData(f);
+        if (format === "Digital Signature") {
+            formData.set("documentName", $("digitalDocumentName").value);
+            formData.set("digitalOption", "Principal digital signature requested");
+            formData.set("document", digitalFile);
+        }
+
+        await api("/api/certificates", {
+            method: "POST",
+            body: formData
+        });
+
+        showMessage("Certificate request submitted successfully.");
+
+        await renderStudent();
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+}
+
+async function cancelRequest(id) {
+
+    if (!confirm(
+        "Cancel this certificate request? The uploaded PDF for this request will also be removed."
+    )) {
+        return;
+    }
+
+    try {
+
+        await api("/api/certificates/" + id, {
+            method: "DELETE"
+        });
+
+        showMessage("Request cancelled successfully.");
+
+        await renderStudent();
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+}
+
+function officeDepartmentStatusTable(rows) {
+
+    const departments = ["CSE", "CSE AIML", "AI & DS", "ISC", "EC", "EEE"];
+    const openStatuses = [
+        "Submitted", "Under Verification", "Processing",
+        "Awaiting Approval", "Delayed", "Need Documents"
+    ];
+
+    return `
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Total Requests</th>
+                        <th>Open</th>
+                        ${STATUSES.map(s => `<th>${esc(s)}</th>`).join("")}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${departments.map(dept => {
+                        const departmentRows = rows.filter(r => r.department === dept);
+                        return `
+                            <tr>
+                                <td><b>${esc(dept)}</b></td>
+                                <td>${departmentRows.length}</td>
+                                <td>${departmentRows.filter(r => openStatuses.includes(r.status)).length}</td>
+                                ${STATUSES.map(status => `
+                                    <td>${departmentRows.filter(r => r.status === status).length}</td>
+                                `).join("")}
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+async function renderOffice() {
+
+    currentRequests = await api(
+        "/api/certificates" +
+        (selectedDepartment !== "ALL"
+            ? "?department=" + encodeURIComponent(selectedDepartment)
+            : "")
+    );
+
+    const pending = currentRequests.filter(
+        r => !["Collected", "Rejected"].includes(r.status)
+    ).length;
+
+    $("dashboardContent").innerHTML = `
+
+    <section id="overviewPanel" class="panel-anchor">
+
+        ${statCards([
+            ["Requests Shown", currentRequests.length],
+            ["Open Requests", pending],
+            ["Need Documents",
+                currentRequests.filter(r => r.status === "Need Documents").length],
+            ["Delayed",
+                currentRequests.filter(r => r.status === "Delayed").length]
+        ])}
+
+        <div class="card">
+
+            <h2>Department Requests Overview</h2>
+
+            <p class="muted">
+                A green tick indicates an office update has been saved.
+                A red cross indicates the request has not yet been updated.
+            </p>
+
+            <h3>All Department Status Summary</h3>
+            <p class="muted">This summary shows every request status across all six departments. Use Update beside any request to change its status.</p>
+            ${officeDepartmentStatusTable(currentRequests)}
+
+            <h3 style="margin-top:22px">Department Requests</h3>
+            <div class="tabs">
+                ${["ALL", "CSE", "CSE AIML", "AI & DS", "ISC", "EC", "EEE"]
+                    .map(d => `
+                        <button class="${selectedDepartment === d ? "active" : ""}"
+                            data-dept="${esc(d)}">
+                            ${d === "ALL" ? "All Departments" : esc(d)}
+                        </button>
+                    `).join("")}
+            </div>
+
+            ${requestTable(currentRequests, true, false, true)}
+
+        </div>
+
+    </section>
+
+    <section id="reviewPanel" class="card panel-anchor">
+
+        <h2>Review and Update Request</h2>
+
+        <p class="muted">
+            Select a student request to view its PDF, choose any number
+            of required documents and save the office update.
+        </p>
+
+        <form id="officeUpdateForm">
+
+            <label>Select Request</label>
+
+            <select name="requestId" id="officeRequestId" required>
+                <option value="">Choose request</option>
+
+                ${currentRequests.map(r => `
+                    <option value="${r.id}">
+                        CERT-${r.id} · ${esc(r.studentName)}
+                        · ${esc(r.usn)} · ${esc(r.certificateType)}
+                    </option>
+                `).join("")}
+            </select>
+
+            <div id="officeFilePreview" class="file-preview hidden"></div>
+            <div id="signedUploadPanel" class="file-preview hidden">
+                <h3>Provide digitally signed certificate</h3>
+                <p class="muted">Upload the PDF after the principal's digital signature has been added. The student will receive a download link in their dashboard.</p>
+                <input type="file" id="officeSignedPdf" accept="application/pdf,.pdf">
+                <button type="button" id="uploadSignedPdfButton">Upload Signed PDF to Student</button>
+            </div>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Update Status</label>
+
+                    <select name="status" id="officeStatus">
+                        ${STATUSES.map(s =>
+                            `<option>${esc(s)}</option>`
+                        ).join("")}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Revised Expected Date</label>
+
+                    <input type="date"
+                        name="expectedDate"
+                        id="officeExpectedDate">
+                </div>
+
+            </div>
+
+            <div id="requiredDocsPanel" class="hidden">
+
+                <label>Required Documents (select all that apply)</label>
+
+                <div id="requiredDocsChoices" class="doc-checks"></div>
+
+                <div id="otherDocEntry"
+                    class="hidden other-doc-input">
+
+                    <label>Specify Other Document</label>
+
+                    <input id="otherRequiredDoc"
+                        placeholder="Type the required document name">
+
+                </div>
+
+                <div class="hint">
+                    You can tick multiple documents. No Ctrl key is required.
+                </div>
+
+            </div>
+
+            <label>Office Remarks / Delay Reason</label>
+
+            <textarea name="officeRemarks"
+                id="officeRemarks"
+                placeholder="Write a remark visible to the student."></textarea>
+
+            <button type="submit">Save Office Update</button>
+
+        </form>
+
+    </section>
+    `;
+
+    document.querySelectorAll("[data-dept]").forEach(b => {
+
+        b.addEventListener("click", () => {
+            selectedDepartment = b.dataset.dept;
+            renderOffice();
+        });
+    });
+
+    document.querySelectorAll("[data-review-request]").forEach(b => {
+        b.addEventListener("click", () => {
+            activePanel = "reviewPanel";
+            activatePanel("reviewPanel");
+            $("officeRequestId").value = b.dataset.reviewRequest;
+            officeRequestChanged();
+        });
+    });
+
+    $("officeRequestId").addEventListener(
+        "change", officeRequestChanged
+    );
+    $("uploadSignedPdfButton").addEventListener("click", uploadOfficeSignedPdf);
+
+    $("officeStatus").addEventListener(
+        "change", toggleRequiredDocs
+    );
+
+    $("officeUpdateForm").addEventListener(
+        "submit", saveOfficeUpdate
+    );
+
+    activatePanel(activePanel);
+}
+
+function officeRequestChanged() {
+
+    const id = Number($("officeRequestId").value);
+
+    const r = currentRequests.find(x => x.id === id);
+
+    const box = $("officeFilePreview");
+
+    if (!r) {
+        box.classList.add("hidden");
+        return;
+    }
+
+    box.classList.remove("hidden");
+    $("signedUploadPanel").classList.toggle("hidden", r.documentFormat !== "Digital Signature");
+    $("officeSignedPdf").value = "";
+
+    box.innerHTML = `
+        <b>${esc(r.studentName)} · ${esc(r.usn)}</b><br>
+
+        <span class="muted">
+            ${esc(r.certificateType)} · ${esc(r.department)}
+        </span><br>
+
+        ${r.signedFileName
+            ? `<a class="file-link" href="/files/${encodeURIComponent(r.signedFileName)}" target="_blank">Open signed PDF: ${esc(r.signedFileName)}</a>`
+            : (r.fileName
+                ? `<a class="file-link" href="/files/${encodeURIComponent(r.fileName)}" target="_blank">Open uploaded PDF: ${esc(r.fileName)}</a>`
+                : "No PDF uploaded by student.")}
+
+        <br>
+
+        <small>
+            Hard copy: ${esc(r.hardCopyStatus || "Not Submitted")}
+            · Digital: ${esc(r.digitalOption || "No Digital Copy")}
+        </small>
+    `;
+
+    $("officeStatus").value = r.status;
+    $("officeExpectedDate").value = r.expectedDate || "";
+    $("officeRemarks").value = r.officeRemarks || "";
+
+    buildDocumentChoices(r);
+    toggleRequiredDocs();
+}
+
+function buildDocumentChoices(r) {
+
+    const list = [
+        ...new Set([
+            ...(DOCS[r.certificateType] || COMMON_DOCS),
+            ...COMMON_DOCS,
+            "Other Document"
+        ])
+    ];
+
+    $("requiredDocsChoices").innerHTML = list.map(d => `
+        <label class="doc-check">
+            <input type="checkbox"
+                value="${esc(d)}"
+                ${d === "Other Document" ? 'data-other="1"' : ''}>
+            ${esc(d)}
+        </label>
+    `).join("");
+
+    (r.requiredDocs || []).forEach(d => {
+
+        const cb = [
+            ...$("requiredDocsChoices").querySelectorAll("input")
+        ].find(x => x.value === d);
+
+        if (cb) cb.checked = true;
+    });
+
+    const otherBox = $("otherDocEntry");
+
+    const otherChoice =
+        $("requiredDocsChoices").querySelector('[data-other="1"]');
+
+    otherBox.classList.toggle(
+        "hidden",
+        !otherChoice?.checked
+    );
+
+    if (otherChoice) {
+
+        otherChoice.addEventListener("change", () => {
+            otherBox.classList.toggle(
+                "hidden",
+                !otherChoice.checked
+            );
+        });
+    }
+}
+
+function toggleRequiredDocs() {
+
+    $("requiredDocsPanel").classList.toggle(
+        "hidden",
+        $("officeStatus").value !== "Need Documents"
+    );
+}
+
+async function uploadOfficeSignedPdf() {
+    const id = Number($("officeRequestId").value);
+    const file = $("officeSignedPdf").files[0];
+    if (!id) { showMessage("Select a request first.", "error"); return; }
+    if (!file || !file.name.toLowerCase().endsWith(".pdf")) { showMessage("Choose the principal-signed PDF file.", "error"); return; }
+    if (file.size > 10 * 1024 * 1024) { showMessage("PDF must be 10 MB or smaller.", "error"); return; }
+    const data = new FormData();
+    data.append("signedCertificate", file);
+    try {
+        await api(`/api/certificates/${id}/signed-file`, { method: "POST", body: data });
+        showMessage("Signed PDF uploaded. The student can now download it.");
+        await renderOffice();
+    } catch (err) { showMessage(err.message, "error"); }
+}
+
+async function saveOfficeUpdate(e) {
+
+    e.preventDefault();
+
+    const id = Number($("officeRequestId").value);
+
+    if (!id) {
+        showMessage("Select a request first.", "error");
+        return;
+    }
+
+    const docs = [
+        ...$("requiredDocsChoices").querySelectorAll("input:checked")
+    ]
+    .map(x => x.value)
+    .filter(x => x !== "Other Document");
+
+    const otherChoice =
+        $("requiredDocsChoices").querySelector('[data-other="1"]');
+
+    const other = $("otherRequiredDoc").value.trim();
+
+    if (otherChoice?.checked) {
+
+        if (!other) {
+            showMessage("Enter the name of the other required document.", "error");
+            return;
+        }
+
+        docs.push(other);
+    }
+
+    if ($("officeStatus").value === "Need Documents" && !docs.length) {
+        showMessage("Select at least one required document.", "error");
+        return;
+    }
+
+    const d = {
+        status: $("officeStatus").value,
+        expectedDate: $("officeExpectedDate").value,
+        officeRemarks: $("officeRemarks").value,
+        requiredDocs: docs.join("||")
+    };
+
+    try {
+
+        await api("/api/certificates/" + id, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams(d)
+        });
+
+        showMessage("Office update saved.");
+
+        await renderOffice();
+
+    } catch (err) {
+        showMessage(err.message, "error");
+    }
+}
+
+async function renderAdmin() {
+
+    const [summary, students] = await Promise.all([
+        api("/api/admin/summary"),
+        api("/api/admin/students")
+    ]);
+
+    const stats = [
+        ["Registered Students", summary.registeredStudents],
+        ["Total Requests", summary.total],
+        ["Submitted", summary.Submitted],
+        ["Under Verification", summary["Under Verification"]],
+        ["Processing", summary.Processing],
+        ["Awaiting Approval", summary["Awaiting Approval"]],
+        ["Delayed", summary.Delayed],
+        ["Need Documents", summary["Need Documents"]],
+        ["Ready for Collection", summary["Ready for Collection"]],
+        ["Collected", summary.Collected],
+        ["Overdue", summary.overdue]
+    ];
+
+    $("dashboardContent").innerHTML = `
+
+    <section id="overviewPanel" class="panel-anchor">
+
+        <div class="admin-note">
+            Administrator access is read-only.
+            This portal monitors registrations and certificate activity.
+            Only office staff can update student requests.
+        </div>
+
+        ${statCards(stats)}
+
+    </section>
+
+    <section id="departmentsPanel" class="card panel-anchor">
+
+        <h2>Request Activity by Department</h2>
+
+        ${simpleCountTable(summary.byDepartment, "Department")}
+
+    </section>
+
+    <section id="certificatesPanel" class="card panel-anchor">
+
+        <h2>Request Activity by Certificate</h2>
+
+        ${simpleCountTable(summary.byCertificateType, "Certificate Type")}
+
+    </section>
+
+    <section id="studentsPanel" class="card panel-anchor">
+
+        <h2>Registered Students</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>USN</th>
+                        <th>Department</th>
+                        <th>Username</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    ${students.map(s => `
+                        <tr>
+                            <td>${esc(s.studentName)}</td>
+                            <td>${esc(s.usn)}</td>
+                            <td>${esc(s.department)}</td>
+                            <td>${esc(s.username)}</td>
+                            <td>${esc(s.createdAt)}</td>
+                        </tr>
+                    `).join("")
+                    || '<tr><td colspan="5">No registered students.</td></tr>'}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+    `;
+
+    activatePanel(activePanel);
+}
+
+function simpleCountTable(data, title) {
+
+    return `
+    <div class="table-wrap">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>${esc(title)}</th>
+                    <th>Number of Requests</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                ${Object.entries(data || {}).map(([k, v]) => `
+                    <tr>
+                        <td>${esc(k)}</td>
+                        <td>${v}</td>
+                    </tr>
+                `).join("")
+                || '<tr><td colspan="2">No data available.</td></tr>'}
+
+            </tbody>
+
+        </table>
+    </div>
+    `;
+}
+
+async function logout() {
+
+    try {
+        await api("/api/logout", { method: "POST" });
+    } catch (_) {
+    }
+
+    currentUser = null;
+    selectedDepartment = "ALL";
+
+    $("dashboard").classList.add("hidden");
+    $("logoutButton").classList.add("hidden");
+    $("signedInAs").textContent = "";
+
+    $("loginSection").classList.add("hidden");
+    $("portalSection").classList.add("hidden");
+
+    $("welcomeSection").classList.remove("hidden");
+
+    showMessage("You have been logged out.");
+}
+
+(async function restoreSession() {
+
+    try {
+
+        currentUser = await api("/api/me");
+
+        await openDashboard();
+
+    } catch (_) {
+    }
+
+})();
+
+</script>
+</body>
+</html>
